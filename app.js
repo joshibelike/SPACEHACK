@@ -1,4 +1,4 @@
-﻿const $ = (s) => document.querySelector(s);
+const $ = (s) => document.querySelector(s);
 const reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 const canvas = $("canvas"),
   ctx = canvas.getContext("2d");
@@ -56,7 +56,7 @@ if (!reduced) {
     y = e.clientY / h - 0.5;
   });
   function frame(t) {
-    if (t - last > 32 && scrollY < h && !$("dialog").open) {
+    if (t - last > 32 && scrollY < h && !$("dialog[open]")) {
       draw(t);
       last = t;
     }
@@ -72,7 +72,7 @@ if (!reduced) {
     }),
   );
   document
-    .querySelectorAll("h2,article,details,.gallery")
+    .querySelectorAll("h2,article,.gallery")
     .forEach((el) => observer.observe(el));
 }
 let audio;
@@ -169,12 +169,14 @@ form.onsubmit = async (e) => {
   form.querySelector("button").disabled = true;
   statusText.textContent = "Отправляем…";
   try {
-    const res = location.hostname.endsWith(".github.io") ? { status: 503 } : await fetch("/api/apply", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...data, type }),
-      signal: AbortSignal.timeout(14000),
-    });
+    const res = location.hostname.endsWith(".github.io")
+      ? { status: 503 }
+      : await fetch("/api/apply", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ ...data, type }),
+          signal: AbortSignal.timeout(14000),
+        });
     if (res.status === 200) {
       form.reset();
       form.hidden = true;
@@ -195,9 +197,34 @@ form.onsubmit = async (e) => {
     form.querySelector("button").disabled = false;
   }
 };
-$("select").onchange = (e) => {
-  $("output").textContent = e.target.selectedIndex
-    ? "15:00 · Выставка живописи"
-    : "19:00 · Концерт курая";
+const viewer = $("#viewer"),
+  shot = $(".zoom img");
+let screenIndex = 0,
+  activeProject;
+function showScreen(index) {
+  screenIndex = index;
+  const key = activeProject.dataset.key;
+  shot.classList.remove("large");
+  shot.src = "./" + key + (index ? "2" : "") + ".png";
+  shot.alt = activeProject.querySelector("img").alt + " — экран " + (index + 1);
+  $("#viewer span").textContent = (index ? "02" : "01") + " / 02";
+}
+document.querySelectorAll(".screen").forEach(
+  (button) =>
+    (button.onclick = () => {
+      activeProject = button;
+      $("#viewer strong").textContent = button.querySelector("img").alt;
+      $("#viewer a").href = button.closest("article").querySelector("a").href;
+      showScreen(0);
+      viewer.showModal();
+    }),
+);
+$("#viewer button").onclick = () => viewer.close();
+viewer
+  .querySelectorAll(".bar:last-child button")
+  .forEach((b) => (b.onclick = () => showScreen(1 - screenIndex)));
+viewer.onkeydown = (e) => {
+  if (e.key === "ArrowLeft" || e.key === "ArrowRight")
+    showScreen(1 - screenIndex);
 };
-
+shot.onclick = () => shot.classList.toggle("large");
