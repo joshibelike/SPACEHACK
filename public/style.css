@@ -991,7 +991,7 @@ section > label,
   text-align: center;
   margin: 28px 0 0;
 }
-#people a {
+:is(#people, .project) a {
   position: relative;
   display: inline-flex;
   align-items: center;
@@ -999,10 +999,10 @@ section > label,
   gap: 8px;
   color: #decaff;
 }
-#people a span {
+:is(#people, .project) a span {
   font: 20px Arial;
 }
-#people a::after {
+:is(#people, .project) a::after {
   content: "";
   position: absolute;
   inset: auto 0 4px;
@@ -1019,11 +1019,11 @@ section > label,
   transform: scaleX(0);
   transition: transform 0.36s ease;
 }
-#people a:is(:hover, :focus-visible, :active) {
+:is(#people, .project) a:is(:hover, :focus-visible, :active) {
   color: white;
   text-shadow: 0 0 14px #ac60ff;
 }
-#people a:is(:hover, :focus-visible, :active)::after {
+:is(#people, .project) a:is(:hover, :focus-visible, :active)::after {
   transform: scaleX(1);
 }
 #team > button {
@@ -1057,19 +1057,19 @@ section > label,
     0 0 16px #a855f766,
     0 0 40px #8a32fb55;
 }
-#people a span,
+:is(#people, .project) a span,
 #team > button span {
   transition: transform 0.35s ease;
 }
-#team :is(a, button):is(:hover, :focus-visible, :active) span {
+:is(#people a, .project a, #team > button):is(:hover, :focus-visible, :active) span {
   transform: translate(3px, -3px);
 }
 @media (prefers-reduced-motion: reduce) {
-  #people a::after,
+  :is(#people, .project) a::after,
   #team > button::before {
     transition: none;
   }
-  #team :is(a, button):is(:hover, :focus-visible, :active) span,
+  :is(#people a, .project a, #team > button):is(:hover, :focus-visible, :active) span,
   #team > button:hover {
     transform: none;
   }
