@@ -1,0 +1,238 @@
+﻿<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>SPACEZ — команда разработки</title>
+    <link rel="stylesheet" href="./style.css" />
+    <script defer src="./app.js"></script>
+  </head>
+  <body>
+    <main>
+      <section id="home">
+        <div class="sky">
+          <canvas></canvas>
+          <div class="planet"></div>
+          <div class="orbit"><i></i></div>
+        </div>
+        <header>
+          <a class="brand" href="#home"><b></b>SPACEZ</a>
+          <nav>
+            <a href="#about">О нас</a><a href="#cases">Проекты</a
+            ><a href="#team">Команда</a><a href="#contact">Контакты</a>
+          </nav>
+          <button data-form="project">Обсудить проект <span>↗</span></button
+          ><button id="menu" aria-label="Меню" aria-expanded="false">☰</button>
+        </header>
+        <div class="intro">
+          <small><i></i> Открыты к проектам</small>
+          <h1>SPACEZ</h1>
+          <p>
+            Команда разработчиков из Оренбурга.<br />От идеи до рабочего
+            продукта за 48 часов.
+          </p>
+          <div class="actions">
+            <button class="primary" data-form="project">
+              Обсудить проект <span>↗</span></button
+            ><button data-form="join">Вступить в команду <span>↗</span></button>
+          </div>
+        </div>
+        <div class="base">
+          <a href="#about">↓　Листай вниз</a
+          ><button id="audio" aria-pressed="false">
+            <em>▂▅▇▃▆</em> Звук выкл
+          </button>
+        </div>
+      </section>
+      <section id="about">
+        <label>01 / О нас</label>
+        <h2>Как мы работаем</h2>
+        <div class="grid">
+          <article>
+            <h3>Разбираемся в задаче</h3>
+            Выясняем, для кого делаем продукт и что должно стать проще. Выбираем
+            главный сценарий.
+          </article>
+          <article>
+            <h3>Собираем прототип</h3>
+            Показываем интерфейс в работе, собираем обратную связь и вместе
+            решаем, что войдёт в первый релиз.
+          </article>
+          <article>
+            <h3>Выпускаем продукт</h3>
+            Связываем интерфейс с сервером, проверяем на разных устройствах и
+            помогаем с запуском.
+          </article>
+        </div>
+      </section>
+      <section id="cases">
+        <label>02 / Портфолио</label>
+        <h2>Проекты</h2>
+        <div id="works">
+          <details open>
+            <summary>Прототип для Минцифры Оренбуржья</summary>
+            <div class="case">
+              <img loading="lazy" src="./4.webp" alt="Награждение на ОРЕНКОД" />
+              <div>
+                <strong>01 место　/　ОРЕНКОД 2026</strong>
+                <p>
+                  За 48 часов нужно было решить задачу Федерации спортивного
+                  программирования и показать работающий продукт. Собрали
+                  прототип, а Матвей продемонстрировал его экспертам Минцифры.
+                  Жюри присудило нам первое место.
+                </p>
+                <a href="https://t.me/sz_orenteam"
+                  >Дневник команды в Telegram ↗</a
+                >
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>Афиша культуры Башкортостана</summary>
+            <div class="case">
+              <div>
+                <strong>Кибер102　/　Уфа</strong>
+                <p>
+                  Как найти культурные события в своём городе? За два дня
+                  подготовили решение для региональной афиши. Матвей и Вадим
+                  представили проект в Уфе.
+                </p>
+                <a href="https://кибер102.рф/">Сайт хакатона ↗</a>
+              </div>
+              <div class="demo">
+                Демо фильтра · условные события
+                <p>
+                  <select aria-label="Город">
+                    <option>Уфа</option>
+                    <option>Стерлитамак</option>
+                  </select>
+                </p>
+                <output>19:00 · Концерт курая</output>
+                <p>HTML · CSS · JavaScript</p>
+              </div>
+            </div>
+          </details>
+          <details>
+            <summary>Платформа для изучения программирования</summary>
+            <p>
+              На OrenIT 2026 мы собрали учебную платформу за время хакатона.
+              Проект занял второе место.
+            </p>
+            <a href="https://t.me/sz_orenteam">Канал команды ↗</a>
+          </details>
+          <details>
+            <summary>СпортВместе</summary>
+            <p>
+              В Красноярске решали задачу «Столото» на чемпионате России по
+              продуктовому программированию. Работали в Сибирском федеральном
+              университете и на третий день представили проект жюри.
+            </p>
+            <a href="https://t.me/sz_orenteam">Истории с чемпионата ↗</a>
+          </details>
+        </div>
+        <h2>Достижения</h2>
+        <div class="grid awards">
+          <article>
+            <h3>1 место</h3>
+            ОРЕНКОД 2026<br />OrenIT 2025
+          </article>
+          <article>
+            <h3>2 место</h3>
+            OrenIT 2026
+          </article>
+          <article>
+            <h3>3 место</h3>
+            ПФО · Чемпионат России по продуктовому программированию<br />Всероссийские
+            IT-игры
+          </article>
+        </div>
+        <p>Полуфиналисты МТС TrueTechChamp 2024</p>
+      </section>
+      <section id="team">
+        <label>03 / Команда</label>
+        <h2>Люди SPACEZ</h2>
+        <div class="gallery"></div>
+        <div class="controls">
+          <button aria-label="Предыдущее фото">←</button
+          ><button aria-label="Следующее фото">→</button>
+        </div>
+        <div id="people">
+          <div>Матвей <span>Тимлид · Питч</span></div>
+          <div>Егор <span>Backend</span></div>
+          <div>Иван <span>Дизайн</span></div>
+          <div>Мария <span>ML · Frontend</span></div>
+          <div>Вадим <span>Backend</span></div>
+          <p><a href="https://t.me/sz_orenteam">Команда в Telegram ↗</a></p>
+        </div>
+        <button data-form="join">Вступить в команду <span>↗</span></button>
+      </section>
+      <section id="contact">
+        <label>04 / Контакты</label>
+        <h2>Сделаем вместе?</h2>
+        <div class="actions">
+          <button data-form="project" class="primary">Обсудить проект ↗</button
+          ><button data-form="join">Вступить в команду ↗</button>
+        </div>
+        <footer>
+          <a href="https://t.me/sz_orenteam">Telegram ↗</a
+          ><a href="https://github.com/joshibelike/SPACEHACK">GitHub ↗</a
+          ><a href="#home">Наверх ↑</a>
+        </footer>
+      </section>
+    </main>
+    <dialog>
+      <button id="close" aria-label="Закрыть">×</button>
+      <h3 id="title"></h3>
+      <form>
+        <label
+          >Имя<input
+            name="name"
+            required
+            minlength="2"
+            maxlength="70"
+            autocomplete="name"
+        /></label>
+        <label
+          >Telegram или почта<input
+            required
+            name="contact"
+            maxlength="120"
+            placeholder="@username или mail@example.com"
+            pattern="@[a-zA-Z0-9_]{4,32}|[^\s@]+@[^\s@]+\.[^\s@]+"
+            title="Введите @username или электронную почту"
+        /></label>
+        <fieldset>
+          <label
+            >Желаемая роль<input
+              required
+              name="role"
+              minlength="2"
+              maxlength="80" /></label
+          ><label
+            >Портфолио или профиль<input
+              required
+              type="url"
+              pattern="https?://.+"
+              name="url"
+              placeholder="https://"
+              maxlength="400"
+          /></label>
+        </fieldset>
+        <label
+          ><span id="question"></span
+          ><textarea
+            name="details"
+            required
+            minlength="10"
+            maxlength="1500"
+            placeholder="Минимум 10 символов"
+          ></textarea>
+        </label>
+        <button class="primary">Отправить заявку ↗</button>
+      </form>
+      <p role="status"></p>
+      <a href="https://t.me/sz_orenteam">Канал SPACEZ ↗</a>
+    </dialog>
+  </body>
+</html>
+
