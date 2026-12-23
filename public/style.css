@@ -1,4 +1,4 @@
-@font-face {
+﻿@font-face {
   font-family: M;
   src: url(./manrope-latin-wght-normal.woff2);
 }
@@ -124,7 +124,7 @@ header button {
 }
 .intro {
   position: absolute;
-  top: 43%;
+  top: 64%;
   transform: translateY(-50%);
   width: 100%;
   text-align: center;
@@ -148,17 +148,7 @@ small i {
   border-radius: 50%;
   box-shadow: 0 0 10px #67ffbf;
 }
-h1 {
-  font: 700 min(17vw, 24vh)/0.94 Arial;
-  letter-spacing: -0.075em;
-  padding-right: 0.075em;
-  margin: 3vh 0 2vh;
-  background: linear-gradient(#fff 25%, #eee9ff 60%, #ac89fb 105%);
-  color: transparent;
-  background-clip: text;
-  transform: scaleX(1.13);
-  filter: drop-shadow(0 10px 38px #996cff40);
-}
+
 .intro p {
   font-size: clamp(18px, 1.55vw, 26px);
   line-height: 1.45;
@@ -240,6 +230,7 @@ dialog a {
   scroll-snap-align: start;
 }
 .controls {
+  justify-content: center;
   gap: 8px;
   margin: 20px 0;
 }
@@ -369,13 +360,7 @@ body:has(dialog[open]) {
   header {
     top: 14px;
   }
-  .intro {
-    top: 45%;
-  }
-  h1 {
-    font-size: 21vw;
-    margin: 30px 0;
-  }
+
   .intro p {
     font-size: 16px;
   }
@@ -444,30 +429,52 @@ body:has(dialog[open]) {
     #140624
   );
 }
+
+.awards + p {
+  text-align: center;
+}
+.sky h1 {
+  position: absolute;
+  top: 34%;
+  width: 100%;
+  margin: 0;
+  transform: translateY(-50%) scaleX(1.09);
+  text-align: center;
+  font:
+    700 min(24vw, 38svh)/1 M,
+    sans-serif;
+  letter-spacing: -0.08em;
+  padding-right: 0.08em;
+  color: transparent;
+  background: linear-gradient(#fff 10%, #d1aeff 57%, #9854ef 90%);
+  background-clip: text;
+  opacity: 0.65;
+}
 .planet {
   position: absolute;
-  width: min(78vw, 104vh);
-  aspect-ratio: 1;
+  width: 190vw;
+  height: max(175vw, 115svh);
   left: 50%;
-  top: 51%;
-  translate: -50% -50%;
-  border-radius: 100%;
+  top: 36%;
+  translate: -50% 0;
+  border-radius: 50%;
   background: radial-gradient(
-    circle at 54% 37%,
-    #080312 23%,
-    #1c093d 52%,
-    #6528aa 66%,
-    #ffc1ff 73%
+    ellipse closest-side,
+    #070315 65%,
+    #14072c 90%,
+    #301058 97%,
+    #9154da 99.7%,
+    #f6dfff
   );
   box-shadow:
-    inset 4px 2px 6px #ebafff88,
-    inset 20px -20px 70px #ae64ff99,
-    0 -5px 70px #a95aff88;
-  animation: rise 1.8s both;
+    0 -1px 3px #fff,
+    0 -8px 26px #e295ff,
+    0 -24px 96px #9147ff;
+  animation: rise 1.6s both;
 }
 .silk {
   position: absolute;
-  inset: 0 -4%;
+  inset: 23% -4% -4%;
   background: url(./flux.svg) center/100% 100% no-repeat;
   animation: drift 10s ease-in-out infinite alternate;
   pointer-events: none;
@@ -516,26 +523,14 @@ canvas {
   transition: 0.55s;
 }
 .intro {
-  top: 45%;
+  top: 64%;
 }
 .intro p {
   text-shadow: 0 2px 15px #110125;
-  font-size: clamp(17px, 1.44vw, 25px);
+  font-size: clamp(20px, 2.1vw, 38px);
+  margin-top: 20px;
 }
-h1 {
-  font-family: M;
-  font-weight: 700;
-  letter-spacing: -0.08em;
-  margin: 2.6vh 0 3vh;
-  line-height: 1.04;
-  background-image: linear-gradient(
-    175deg,
-    white 28%,
-    #ecdfff 55%,
-    #c590ff 80%,
-    #fff
-  );
-}
+
 small i {
   background: #e2a8ff;
   box-shadow: 0 0 10px #df95ff;
@@ -554,7 +549,7 @@ button[data-form="join"] {
 @keyframes rise {
   from {
     opacity: 0;
-    scale: 0.85;
+    translate: -50% 12svh;
   }
 }
 section > label,
@@ -814,9 +809,7 @@ section > label,
     font-size: 16px;
     padding: 38px;
   }
-  .planet {
-    width: 110vw;
-  }
+
   .brand {
     font-size: 21px;
   }
@@ -825,7 +818,7 @@ section > label,
     height: 40px;
   }
   .silk {
-    inset: 10% -12% 0;
+    inset: 32% -12% -4%;
   }
   .bar {
     font-size: 13px;
@@ -836,11 +829,8 @@ section > label,
   }
 }
 @media (max-width: 560px) {
-  .planet {
-    width: 145vw;
-  }
   .silk {
-    inset: 18% -16% 0;
+    inset: 32% -16% -4%;
   }
   .screen span {
     font-size: 12px;
@@ -915,5 +905,17 @@ section > label,
     padding: 14px 8px;
     gap: 10px;
     font-size: 13px;
+  }
+}
+
+@media (max-width: 850px) {
+  .sky h1 {
+    top: 30%;
+  }
+  .planet {
+    top: 31%;
+  }
+  .intro {
+    top: 61%;
   }
 }
