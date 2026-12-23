@@ -6,7 +6,8 @@ export default createServer(async (req, res) => {
     const path = req.url.split("?")[0];
     if (path === "/api/apply") return await apply(req, res);
     const file = path === "/" ? "/index.html" : path;
-    if (!/^\/[\w-]+\.(html|css|js|woff2|webp|svg)$/.test(file)) throw Error();
+    if (!/^\/[\w-]+\.(html|css|js|woff2|webp|png|svg)$/.test(file))
+      throw Error();
     const body = await readFile(new URL("./public" + file, import.meta.url));
     res.setHeader(
       "Content-Type",
@@ -16,6 +17,7 @@ export default createServer(async (req, res) => {
         js: "text/javascript",
         woff2: "font/woff2",
         webp: "image/webp",
+        png: "image/png",
         svg: "image/svg+xml",
       }[file.split(".")[1]],
     );
